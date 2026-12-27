@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuestionario de estudio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="contenedor">
+
+    <!-- Pantalla de inicio -->
+    <section id="pantalla-inicio" aria-labelledby="titulo-app">
+      <h1 id="titulo-app">Cuestionario de estudio</h1>
+      <p class="intro">Responde preguntas al azar y repasa solo las que has fallado.</p>
+
+      <div class="acciones">
+        <button id="btn-practicar" class="btn btn-principal" type="button">Practicar</button>
+        <button id="btn-repasar" class="btn btn-secundario" type="button" disabled>Repasar errores</button>
+        <button id="btn-todas" class="btn" type="button">Ver todas las preguntas</button>
+      </div>
+
+      <p id="mensaje-inicio" class="mensaje" role="status" hidden></p>
+      <p id="marcador-inicio" class="marcador" hidden></p>
+    </section>
+
+    <!-- Panel: todas las preguntas con respuestas -->
+    <section id="panel-todas" class="panel" hidden>
+      <div class="panel-header">
+        <h2>Todas las preguntas (<span id="todas-total">0</span>)</h2>
+        <input id="todas-filtro" type="search" placeholder="Filtrar por texto o materia...">
+        <button id="btn-cerrar-todas" class="btn btn-secundario" type="button">Cerrar</button>
+      </div>
+      <div id="todas-lista" class="lista-preguntas"></div>
+    </section>
+
+    <!-- Pantalla de pregunta -->
+    <section id="pantalla-pregunta" aria-labelledby="texto-pregunta" hidden>
+      <header class="barra">
+        <button id="btn-menu" class="btn btn-texto" type="button">Volver al menú</button>
+        <p id="marcador" class="marcador" aria-live="polite">Aciertos: 0 | Fallos: 0</p>
+      </header>
+
+      <p id="modo-etiqueta" class="modo"></p>
+      <h2 id="texto-pregunta" class="pregunta"></h2>
+      <p id="materia" class="materia" hidden></p>
+
+      <div id="opciones" class="opciones" role="group" aria-label="Opciones de respuesta"></div>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+
+      <button id="btn-siguiente" class="btn btn-principal" type="button" hidden>Siguiente pregunta</button>
+    </section>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
